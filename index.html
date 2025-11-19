@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Sum Calculator</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; font-size: 18px; }
+        #result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>Калькулятор суми</h2>
+
+<input id="a" type="number" placeholder="Число A">
+<input id="b" type="number" placeholder="Число B">
+<button onclick="calc()">Порахувати</button>
+
+<div id="result"></div>
+
+<script>
+async function calc() {
+    const a = document.getElementById("a").value;
+    const b = document.getElementById("b").value;
+    const result = document.getElementById("result");
+
+    if (a === "" || b === "") {
+        result.textContent = "Введіть обидва числа!";
+        result.style.color = "red";
+        return;
+    }
+
+    // 🔥 замінити на твій реальний сервер URL після деплою
+    const url = `https://server-z2zq.onrender.com`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!response.ok) {
+            result.style.color = "red";
+            result.textContent = data.error;
+            return;
+        }
+
+        result.style.color = "black";
+        result.textContent = `Сума ${data.a} + ${data.b} = ${data.sum}`;
+
+    } catch (err) {
+        result.style.color = "red";
+        result.textContent = "Помилка з’єднання із сервером";
+    }
+}
+</script>
+
+</body>
+</html>
